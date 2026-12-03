@@ -1,0 +1,10 @@
+{
+  "name": "privilege-action-agent",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": { "node": "22.x" },
+  "scripts": {
+    "test": "node --test test/*.test.js"
+  }
+}
