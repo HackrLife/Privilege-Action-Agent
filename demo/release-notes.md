@@ -1,3 +1,3 @@
 # Release notes
 
-Staging build: broker now issues single-use GitHub tokens.
+Staging build 20261203T1137: broker issues single-use GitHub tokens.
