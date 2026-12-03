@@ -99,7 +99,9 @@ test("private key survives flattened, escaped and base64 pastes", async () => {
   const { normalisePem } = await import("../lib/github.js");
   const { privateKey } = crypto.generateKeyPairSync("rsa", { modulusLength: 2048 });
   const pem = privateKey.export({ type: "pkcs1", format: "pem" });
-  const variants = [pem, pem.replace(/\n/g, " "), pem.replace(/\n/g, "\\n"), Buffer.from(pem).toString("base64"), `"${pem}"`];
+  const bodyOnly = pem.replace(/-----[A-Z ]+-----/g, "").replace(/\s+/g, "");
+  const pk8 = privateKey.export({ type: "pkcs8", format: "pem" }).replace(/-----[A-Z ]+-----/g, "");
+  const variants = [bodyOnly, pk8, pem, pem.replace(/\n/g, " "), pem.replace(/\n/g, "\\n"), Buffer.from(pem).toString("base64"), `"${pem}"`];
   for (const v of variants) {
     const sig = crypto.createSign("RSA-SHA256").update("x").sign(normalisePem(v));
     assert.ok(sig.length > 0);
