@@ -1,3 +1,3 @@
 # Pricing
 
-Updated 20261203T2207: Starter plan includes 1,000 agent actions a month.
+Updated 20261203T2234: Starter plan includes 1,000 agent actions a month.
