@@ -94,3 +94,14 @@ test("approval endpoint rejects the broker secret", async () => {
   });
   assert.equal(r.code, 401);
 });
+
+test("private key survives flattened, escaped and base64 pastes", async () => {
+  const { normalisePem } = await import("../lib/github.js");
+  const { privateKey } = crypto.generateKeyPairSync("rsa", { modulusLength: 2048 });
+  const pem = privateKey.export({ type: "pkcs1", format: "pem" });
+  const variants = [pem, pem.replace(/\n/g, " "), pem.replace(/\n/g, "\\n"), Buffer.from(pem).toString("base64"), `"${pem}"`];
+  for (const v of variants) {
+    const sig = crypto.createSign("RSA-SHA256").update("x").sign(normalisePem(v));
+    assert.ok(sig.length > 0);
+  }
+});
