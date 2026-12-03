@@ -18,6 +18,7 @@ A human approval is an HMAC over a hash of the exact request plus an expiry. An 
 ## Endpoints
 
 - `POST /api/execute`: `{ action, params, review: { verdict, reason }, approval? }`, authenticated with `Authorization: Bearer $BROKER_SECRET`
+- `POST /api/approve`: `{ request_digest }`, authenticated with `Authorization: Bearer $APPROVAL_SECRET`. Used only by the human-approval step; returns a signature valid for one request for five minutes
 - `GET /api/policy`: the rules in force
 
 Responses carry a `status` of `executed`, `needs_approval`, `denied`, `blocked_by_reviewer` or `error`, with an `audit` record that is also written to the function logs.

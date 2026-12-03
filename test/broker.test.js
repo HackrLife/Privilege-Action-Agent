@@ -71,3 +71,26 @@ test("audit record carries no secrets", async () => {
   assert.ok(!s.includes("broker-test") && !s.includes("approval-test"));
   assert.ok(crypto.randomUUID && r.body.audit.id);
 });
+
+test("approval endpoint signs a digest the broker accepts", async () => {
+  const { default: approve } = await import("../api/approve.js");
+  const params = { repo, pr_number: 2, base_branch: "main" };
+  const digest = requestDigest("github.merge_pr", params);
+  const issued = await new Promise((resolve) => {
+    approve({ method: "POST", headers: { authorization: "Bearer approval-test" }, body: { request_digest: digest } },
+      { code: 0, status(c) { this.code = c; return this; }, json(b) { resolve({ code: this.code, body: b }); } });
+  });
+  assert.equal(issued.code, 200);
+  const { checkApproval } = await import("../lib/auth.js");
+  assert.ok(checkApproval(issued.body.approval, digest));
+  assert.ok(!checkApproval(issued.body.approval, requestDigest("github.merge_pr", { ...params, pr_number: 3 })));
+});
+
+test("approval endpoint rejects the broker secret", async () => {
+  const { default: approve } = await import("../api/approve.js");
+  const r = await new Promise((resolve) => {
+    approve({ method: "POST", headers: { authorization: "Bearer broker-test" }, body: { request_digest: "a".repeat(64) } },
+      { code: 0, status(c) { this.code = c; return this; }, json(b) { resolve({ code: this.code, body: b }); } });
+  });
+  assert.equal(r.code, 401);
+});
