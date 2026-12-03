@@ -19,6 +19,8 @@ A human approval is an HMAC over a hash of the exact request plus an expiry. An 
 
 - `POST /api/execute`: `{ action, params, review: { verdict, reason }, approval? }`, authenticated with `Authorization: Bearer $BROKER_SECRET`
 - `POST /api/approve`: `{ request_digest }`, authenticated with `Authorization: Bearer $APPROVAL_SECRET`. Used only by the human-approval step; returns a signature valid for one request for five minutes
+- `POST /api/demo-reset`: opens a fresh pull request into `staging` and one into `main`, both confined to `demo/`, and reuses the open "Tidy demo notes" pull request that the broker always refuses. Authenticated with `$BROKER_SECRET`
+- `GET /api/health`: which settings are present and whether GitHub accepts the App's credentials, without returning any secret
 - `GET /api/policy`: the rules in force
 
 Responses carry a `status` of `executed`, `needs_approval`, `denied`, `blocked_by_reviewer` or `error`, with an `audit` record that is also written to the function logs.
