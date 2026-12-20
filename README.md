@@ -44,3 +44,9 @@ npm test
 ```
 
 The tests cover the refusal paths without touching GitHub or Stripe.
+
+---
+
+## About this work
+
+Built by Dev Das as a personal project, on my own time and equipment. It is not connected to or endorsed by any employer. Demos run on synthetic or sample data. No real customer or company data is used.
